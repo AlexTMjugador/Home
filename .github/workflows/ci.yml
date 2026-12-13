@@ -11,7 +11,7 @@ jobs:
   ci:
     name: CI
 
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
 
     # Only run if this is not a pull request, or for pull requests on forks
@@ -46,7 +46,7 @@ jobs:
           path: dist
 
       - name: "🔍 Run Lighthouse CI"
-        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # v12
+        uses: treosh/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1 # v13
         env:
           LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
         with:
@@ -55,7 +55,7 @@ jobs:
   cd:
     name: CD
 
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
 
     needs: ci
